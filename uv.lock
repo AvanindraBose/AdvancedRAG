@@ -39,6 +39,7 @@ dependencies = [
     { name = "ipykernel" },
     { name = "jq" },
     { name = "langchain" },
+    { name = "langchain-chroma" },
     { name = "langchain-community" },
     { name = "langchain-docling", extra = ["local"] },
     { name = "langchain-experimental" },
@@ -65,6 +66,7 @@ requires-dist = [
     { name = "ipykernel", specifier = ">=7.4.0" },
     { name = "jq", specifier = ">=1.13.0" },
     { name = "langchain", specifier = ">=1.5.2" },
+    { name = "langchain-chroma", specifier = ">=1.2.0" },
     { name = "langchain-community", specifier = ">=0.4.2" },
     { name = "langchain-docling", extras = ["local"], specifier = ">=3.0.0" },
     { name = "langchain-experimental", specifier = ">=0.4.2" },
@@ -1778,6 +1780,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c7/bb/91eb9b4e4de6a1dd013148d31b2b0ce67bd8e32783ff639216263088cdd0/langchain-1.5.2.tar.gz", hash = "sha256:63816aee7f55503db5c4f266a0874047d417957ae70cbf27397325c584982c52", size = 723460, upload-time = "2026-11-18T22:30:30.058Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/57/41/dd5a3e54341c15671ab220c3f1706bd3b73c68e34bc7856782df81b873bc/langchain-1.5.2-py3-none-any.whl", hash = "sha256:e6c2df67337cae4f13b93460e586084ad8c7c7cfd540d27e2572a96308747a7c", size = 176594, upload-time = "2026-11-18T22:30:28.626Z" },
+]
+
+[[package]]
+name = "langchain-chroma"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "chromadb" },
+    { name = "langchain-core" },
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e1/b3/37eb7a9a12c4d49bb3bd07ffc40d0fcdfeaeb9f6a6c2b428afee69ee6694/langchain_chroma-1.2.0.tar.gz", hash = "sha256:609c8b554ce9d11e99db8520fed021c5dbbcf525bd6ae04707a87d0147d142fa", size = 186924, upload-time = "2026-11-23T17:04:38.196Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/90/04/ef72ea667882268227ffeafc27882b1e7ae75bde03db4407db1802ab5e7b/langchain_chroma-1.2.0-py3-none-any.whl", hash = "sha256:54e7c8e1b347c1f8bc6becdc641410f8947629a013b70ca58a51330bfcdcbd2c", size = 13536, upload-time = "2026-11-23T17:04:37.48Z" },
 ]
 
 [[package]]
