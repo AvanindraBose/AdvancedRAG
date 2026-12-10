@@ -24,6 +24,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "pypdf>=7.1.1",
     "pytesseract>=0.3.13",
+    "rank-bm25>=0.2.2",
     "rapidocr>=3.10.0",
     "rapidocr-onnxruntime>=1.4.4",
     "termcolor>=3.3.0",
