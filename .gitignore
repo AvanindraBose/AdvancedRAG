@@ -224,3 +224,6 @@ __marimo__/
 
 # Vector Stores
 /vector_stores/DB/
+
+# Local Filestore -> Doctore for parent documents
+/Advanced_Retrievers/local_parent_store/
