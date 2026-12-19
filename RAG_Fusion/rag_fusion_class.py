@@ -6,7 +6,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from langchain_core.documents import Document
 
-log_path = Path(__file__).parent
+log_path = Path(__file__).parent / "rag_fusion.log"
 
 logger = logging.getLogger("rag_fusion_logger")
 logger.setLevel(logging.INFO)
@@ -40,9 +40,8 @@ class RAGFusion:
 
         prompt = ChatPromptTemplate.from_messages([
             ("system", "You are a helpful assistant that generates sub-queries from a main query to enhance retrieval."),
-                ("human", "Given the main query: '{main_query}', generate {num_subqueries} sub-queries that can be used to retrieve relevant documents.")
-        ],
-        input_variables=["main_query", "num_subqueries"])
+            ("human", "Given the main query: '{main_query}', generate {num_rephrased_queries} sub-queries that can be used to retrieve relevant documents.")
+        ])
 
         structured_llm = llm.with_structured_output(RephrasedQuerySchema)
 
