@@ -5,6 +5,7 @@ from pathlib import Path
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from langchain_core.documents import Document
+from langchain_classic.retrievers import EnsembleRetriever
 
 log_path = Path(__file__).parent / "rag_fusion.log"
 
@@ -49,6 +50,16 @@ class RAGFusion:
 
         return cls(retriever=retriever,llm_chain=llm_chain,num_rephrased_queries=num_rephrased_queries,k=k)
 
+    @classmethod
+    def _from_retriever(cls,base_retrievers : list[BaseRetriever] , weights : list[float] , k : int = 5) :
+        if not base_retrievers:
+            raise ValueError("At least one retriever must be provided.")
+
+        if not isinstance(base_retrievers, list):
+            raise ValueError("base_retrievers must be a list of retriever instances.")
+        ensemble = EnsembleRetriever(retrievers=base_retrievers,weights=weights)
+
+        return cls(retriever = ensemble , k = k)
 
     def _generate_rephrased_queries(self,query:str) -> RephrasedQuerySchema:
         """
@@ -71,6 +82,10 @@ class RAGFusion:
             retrieved_docs.append(self.retriever.invoke(query))
 
         return retrieved_docs
+
+    def _get_ensemble_retrieved_docs(self,query:str) -> list[Document]:
+
+        return self.retriever.invoke(query)
 
     def _rerank_docs(self,all_docs : list[list[Document]]) -> list[Document]:
         """
@@ -114,4 +129,8 @@ class RAGFusion:
             fused_docs = self._rerank_docs(all_retrieved_docs)
 
             return fused_docs[:self.k]
+        else :
+            retrieved_docs = self._get_ensemble_retrieved_docs(query=query)
+
+            return retrieved_docs[:self.k]
 
