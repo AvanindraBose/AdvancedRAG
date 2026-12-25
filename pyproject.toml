@@ -33,6 +33,7 @@ dependencies = [
     "rank-bm25>=0.2.2",
     "rapidocr>=3.10.0",
     "rapidocr-onnxruntime>=1.4.4",
+    "tavily>=1.1.0",
     "termcolor>=3.3.0",
     "tiktoken>=0.14.0",
 ]
