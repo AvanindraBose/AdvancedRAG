@@ -46,6 +46,7 @@ dependencies = [
     { name = "langchain-community" },
     { name = "langchain-docling", extra = ["local"] },
     { name = "langchain-experimental" },
+    { name = "langchain-neo4j" },
     { name = "langchain-ollama" },
     { name = "langchain-openai" },
     { name = "langchain-tavily" },
@@ -81,6 +82,7 @@ requires-dist = [
     { name = "langchain-community", specifier = ">=0.4.2" },
     { name = "langchain-docling", extras = ["local"], specifier = ">=3.0.0" },
     { name = "langchain-experimental", specifier = ">=0.4.2" },
+    { name = "langchain-neo4j", specifier = ">=0.11.0" },
     { name = "langchain-ollama", specifier = ">=1.2.0" },
     { name = "langchain-openai", specifier = ">=1.8.5" },
     { name = "langchain-tavily", specifier = ">=0.2.18" },
@@ -91,7 +93,7 @@ requires-dist = [
     { name = "pdfminer", specifier = ">=20191125" },
     { name = "pdfminer-six", specifier = ">=20260107" },
     { name = "pydantic", specifier = ">=2.14.4" },
-    { name = "pypdf", specifier = ">=7.1.1" },
+    { name = "pypdf", specifier = ">=6.19.0,<7.0.0" },
     { name = "pytesseract", specifier = ">=0.3.13" },
     { name = "rank-bm25", specifier = ">=0.2.2" },
     { name = "rapidocr", specifier = ">=3.10.0" },
@@ -1765,6 +1767,15 @@ wheels = [
 ]
 
 [[package]]
+name = "json-repair"
+version = "0.64.11"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9e/e7/31d246654733bf86f22d7da12cea3576427cd47cad73d6eb3a586f2f0c13/json_repair-0.64.11.tar.gz", hash = "sha256:5eefab3bf26f02b7c12ecb295442713aec7db47c1c27ad504c84680a97dc3baf", size = 58817, upload-time = "2026-12-26T05:40:18.599Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/34/5d/830e339fde8424954c79a5aaa9963b4f07096bfc5869c028967a05befd54/json_repair-0.64.11-py3-none-any.whl", hash = "sha256:54072db1ce8b6fbeba2035dec2b359870a5f14992ad372f43af44f21c4c40b56", size = 57455, upload-time = "2026-12-26T05:40:17.219Z" },
+]
+
+[[package]]
 name = "jsonpatch"
 version = "1.48"
 source = { registry = "https://pypi.org/simple" }
@@ -2009,6 +2020,22 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d9/1c/8240195c1b27f2c45b2ee93a07b2a5a466c92dec8881fc1213ec8e3cb6a8/langchain_experimental-0.4.2.tar.gz", hash = "sha256:1130fa7ecad5959e687295b2f7850ae3e5d8eeee6796bf9e99910806475d8acc", size = 172068, upload-time = "2026-05-22T20:38:42.184Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/ce/5c56f08407648ab897b119a4add46391560a144285cf89e060091bc793e9/langchain_experimental-0.4.2-py3-none-any.whl", hash = "sha256:fd98b9948cb6f991e0f632ea3d5fb839bcfe21e6d5a190a51126a76270a66d40", size = 211226, upload-time = "2026-05-22T20:38:40.678Z" },
+]
+
+[[package]]
+name = "langchain-neo4j"
+version = "0.11.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "langchain-classic" },
+    { name = "langchain-core" },
+    { name = "langgraph" },
+    { name = "neo4j" },
+    { name = "neo4j-graphrag" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/57/87/167a7f5ddb827e100c02b465512816b056b92cf899e0e9abb05053595fa4/langchain_neo4j-0.11.0.tar.gz", hash = "sha256:ea9973e96a1bee923edae13595448329435b6b91fea3d26ce38f9c1e039c051e", size = 224077, upload-time = "2026-10-09T12:42:20.267Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bb/5f/b6eed23e4b6c69078c88e07cb16c9bc5a24387bc340a6f4ddc72bd190dba/langchain_neo4j-0.11.0-py3-none-any.whl", hash = "sha256:19665ef9e5bddd84de1797c6c862d06564c130b8b495da815a7fd93a6c008705", size = 58706, upload-time = "2026-10-09T12:42:18.771Z" },
 ]
 
 [[package]]
@@ -2704,6 +2731,39 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/7f/74/d2c27e03cb84251dfe7249b8e82923643c6d48fa4883b9476b025e7dc7eb/multiprocess-0.70.19-py313-none-any.whl", hash = "sha256:8d5eb4ec5017ba2fab4e34a747c6d2c2b6fecfe9e7236e77988db91580ada952", size = 156414, upload-time = "2026-01-19T06:47:35.915Z" },
     { url = "https://files.pythonhosted.org/packages/a0/61/af9115673a5870fd885247e2f1b68c4f1197737da315b520a91c757a861a/multiprocess-0.70.19-py314-none-any.whl", hash = "sha256:e8cc7fbdff15c0613f0a1f1f8744bef961b0a164c0ca29bdff53e9d2d93c5e5f", size = 160318, upload-time = "2026-01-19T06:47:37.497Z" },
     { url = "https://files.pythonhosted.org/packages/7e/82/69e539c4c2027f1e1697e09aaa2449243085a0edf81ae2c6341e84d769b6/multiprocess-0.70.19-py39-none-any.whl", hash = "sha256:0d4b4397ed669d371c81dcd1ef33fd384a44d6c3de1bd0ca7ac06d837720d3c5", size = 133477, upload-time = "2026-01-19T06:47:38.619Z" },
+]
+
+[[package]]
+name = "neo4j"
+version = "6.4.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytz" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d1/d1/bc40a291c60b06738ce92d5f0259d348eee1f07ba10d569a881c848c8afe/neo4j-6.4.1.tar.gz", hash = "sha256:fac99b7cb9679b93ef97dc23f22a3f0e7c3feb2db223eddfd2521f27005cfeaf", size = 287897, upload-time = "2026-10-15T10:47:26.666Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/69/3036bdcacfba561c6ef4b00fe72529e0a1b6241a6b2de82572a0940a276b/neo4j-6.4.1-py3-none-any.whl", hash = "sha256:f56a281c74355522fc2642df8919bec450115431531b8f3f6fe1cc17acb57a27", size = 390684, upload-time = "2026-10-15T10:47:25.236Z" },
+]
+
+[[package]]
+name = "neo4j-graphrag"
+version = "1.24.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fsspec" },
+    { name = "json-repair" },
+    { name = "neo4j" },
+    { name = "numpy", marker = "python_full_version < '3.15'" },
+    { name = "pydantic" },
+    { name = "pypdf" },
+    { name = "pyyaml" },
+    { name = "scipy", marker = "python_full_version < '3.15'" },
+    { name = "tenacity" },
+    { name = "types-pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7c/6a/7ed9332a1eeed735e0ba078af81c15d9ffb7586f1d7bc9faa0d46eb02356/neo4j_graphrag-1.24.0.tar.gz", hash = "sha256:36171d77d477235b1109f4a01c43693be57718e68ff6d23523d16d74ebe9fb6e", size = 1466158, upload-time = "2026-11-10T07:38:50.615Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cd/ba/76a8070af63636de0365c74301bfded988e96f53c95c5484e9598bca034b/neo4j_graphrag-1.24.0-py3-none-any.whl", hash = "sha256:4ccb3d9fef23051b4c1d0fba6c774e1ed98f7ead72798ad42ae2849224ebf96c", size = 304106, upload-time = "2026-11-10T07:38:49.183Z" },
 ]
 
 [[package]]
@@ -3950,11 +4010,11 @@ wheels = [
 
 [[package]]
 name = "pypdf"
-version = "7.1.1"
+version = "6.21.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/96/5f/f41984a8150ec37c6ee50fa6fa1868d065337b65ba510a155848b2ce0b62/pypdf-7.1.1.tar.gz", hash = "sha256:2eff4e2fc5fb22a6d6711e6f1166cdc9ab5765d90cd0d77dfea3f4aa91a27b1d", size = 7221452, upload-time = "2026-11-18T11:51:08.608Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1e/e1/ec8f4d155c997c45917153a5521e60d6ee6389d68abdcbc8e44e564caffc/pypdf-6.21.4.tar.gz", hash = "sha256:c8817e3f888d47a087872ded69812c1ef30cacb871d6e053e0c00bbaf0bc2163", size = 7109255, upload-time = "2026-10-28T17:00:54.81Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5b/ef/11ed995bd10a1632f7fea3da38ae8d42bc3ccc5b9969fe04d8620c844408/pypdf-7.1.1-py3-none-any.whl", hash = "sha256:04c5680d4b4cfa04ab505b09393fc949860c34a4dad6565284d11a2f5c3ce8b1", size = 421026, upload-time = "2026-11-18T11:51:06.563Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/4b/77e8ad4ac42c9d93600f40541a50e9feb3a61d2bbee2d76f659346072051/pypdf-6.21.4-py3-none-any.whl", hash = "sha256:33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c", size = 410430, upload-time = "2026-10-28T17:00:53.146Z" },
 ]
 
 [[package]]
@@ -4079,6 +4139,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/52/a9/0c0db8d37b2b8a645666f7fd8accea4c6224e013c42b1d5c17c93590cd06/python_pptx-1.0.2.tar.gz", hash = "sha256:479a8af0eaf0f0d76b6f00b0887732874ad2e3188230315290cd1f9dd9cc7095", size = 10109297, upload-time = "2024-08-07T17:33:37.772Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl", hash = "sha256:160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba", size = 472788, upload-time = "2024-08-07T17:33:28.192Z" },
+]
+
+[[package]]
+name = "pytz"
+version = "2026.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f5/b0/168030b0bfcc334cf09fa3313afdb888d892c8a0027324683d1de0ec277e/pytz-2026.6.tar.gz", hash = "sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284", size = 318520, upload-time = "2026-10-29T09:05:47.011Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/25/564f3fc5b70c1398d706c51f2b1470d0ea0b1b2f96fee67877b6f5bdf3b6/pytz-2026.6-py2.py3-none-any.whl", hash = "sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3", size = 506321, upload-time = "2026-10-29T09:05:45.14Z" },
 ]
 
 [[package]]
